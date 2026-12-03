@@ -3,8 +3,8 @@
 }
 
 body {
-  background-color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to left, #f89b9b, #9b9ef8);
+  font-family: Verdana, Arial, Helvetica, sans-serif;
   margin: 0;
 }
 
@@ -22,8 +22,9 @@ button:focus {
 }
 
 header {
-  background-image: url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80');
-  background-repeat: no-repeat;
+ /* background-image: url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1350&q=80');*/
+ background: linear-gradient(to right, #4f56b3, #b34f68);
+ background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
   color: #fff;
@@ -76,7 +77,7 @@ form button {
   position: absolute;
   top: 2px;
   right: 2px;
-  background-color: #e056fd;
+  background-color: #b34f77;
   border: 0;
   border-radius: 50px;
   color: #fff;
@@ -86,7 +87,7 @@ form button {
 
 /* Injecting the btn class via JS */
 .btn {
-  background-color: #8d56fd;
+  background-color: #b34f77;
   border: 0;
   border-radius: 10px;
   color: #fff;
@@ -109,16 +110,21 @@ ul.songs li {
 
 
 .container {
+    background-color: #fff;
   margin: 30px auto;
+  border-radius: 10px;
+    padding: 15px;
   max-width: 100%;
   width: 500px;
 }
 
 .container h2 {
+    background-color: #fff;
   font-weight: 300;
 }
 
 .container p {
+    background-color: #fff;
   text-align: center;
 }
 
