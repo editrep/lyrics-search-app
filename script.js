@@ -8,10 +8,17 @@ const apiURL = 'https://api.lyrics.ovh';
 
 // Search by song or artist
 async function searchSongs(term) {
-  const res = await fetch(`${apiURL}/suggest${term}`);
-  const data = await res.json();
+    try {
+        result.innerHTML = '<p>Loading results...</p>';
+        const res = await fetch(`${apiURL}/suggest/${term}`);
+        const data = await res.json();
+        showData(data);
+        } 
+        
+        catch (err) {
+            result.innerHTML = '<p>Failed to search songs. Try again later.</p>';
+        }
 
-  console.log(data);
 }
 
 
@@ -29,43 +36,8 @@ form.addEventListener('submit', (e) => {
 });
 
 
-// Show song and artist in the DOM
-// NOTE: Yes, this uses the insecure .innerHTML.
-function showDataUnsafe(lyrics) {
-  result.innerHTML = `
-    <ul class="songs">
-      ${lyrics.data
-        .map(
-          (song) => `<li>
-      <span><strong>${song.artist.name}</strong> - ${song.title}</span>
-      <button class="btn" data-artist="${song.artist.name}" data-songtitle="${song.title}">Get Lyrics</button>
-    </li>`
-        )
-        .join('')}
-    </ul>
-  `;
-
-
-  if (lyrics.prev || lyrics.next) {
-    more.innerHTML = `
-      ${
-        lyrics.prev
-          ? `<button class="btn" onclick="getMoreSongs('${lyrics.prev}')">Prev</button>`
-          : ''
-      }
-      ${
-        lyrics.next
-          ? `<button class="btn" onclick="getMoreSongs('${lyrics.next}')">Next</button>`
-          : ''
-      }
-    `;
-  } else {
-    more.innerHTML = '';
-  }
-}
-
-
-function showDataSafe(lyrics) {
+// Show song and artist in the DOM, search results
+function showData(lyrics) {
   result.innerHTML = '';
   more.innerHTML = '';
 
@@ -123,31 +95,12 @@ result.addEventListener('click', (e) => {
     const artist = clickedEl.getAttribute('data-artist');
     const songTitle = clickedEl.getAttribute('data-songtitle');
 
-    // getLyricsUnsafe(artist, songTitle);
-    getLyricsSafe(artist, songTitle);
+    getLyrics(artist, songTitle);
   }
 });
 
 // Get lyrics for song
-async function getLyricsUnsafe(artist, songTitle) {
-  const res = await fetch(`${apiURL}/v1/${artist}/${songTitle}`);
-  const data = await res.json();
-
-  if (data.error) {
-    result.innerHTML = data.error;
-  } else {
-    const lyrics = data.lyrics.replace(/(\r\n|\r|\n)/g, '<br>');
-
-    result.innerHTML = `
-            <h2><strong>${artist}</strong> - ${songTitle}</h2>
-            <span>${lyrics}</span>
-        `;
-  }
-
-  more.innerHTML = '';
-}
-
-async function getLyricsSafe(artist, songTitle) {
+async function getLyrics(artist, songTitle) {
   const res = await fetch(`${apiURL}/v1/${artist}/${songTitle}`);
   const data = await res.json();
 
